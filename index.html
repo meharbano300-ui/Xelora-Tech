@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xelora Tech | AI Automation Solutions</title>
+
+    <!-- 1. STRIKE ONE: Sabse pehle hi ek dummy link daal do taake browser default ko ignore kare -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/artificial-intelligence.png" />
+    
+    <!-- 2. STRIKE TWO: Har tarah ke icon relation ko block karo -->
+    <link rel="shortcut icon" href="https://img.icons8.com/color/48/artificial-intelligence.png" />
+    <link rel="apple-touch-icon" href="https://img.icons8.com/color/48/artificial-intelligence.png" />
+
+    <script>
+      // 3. STRIKE THREE: JavaScript se "Lovable" ka har nishaan mita do
+      function megaForceLogo() {
+        const logoUrl = "https://img.icons8.com/color/48/artificial-intelligence.png"; // AI Tech Logo
+        
+        // Purane saare icons ko dhund kar delete karo
+        const links = document.querySelectorAll("link[rel*='icon']");
+        links.forEach(l => l.remove());
+
+        // Naya naya link inject karo
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        // Random number taake cache bypass ho jaye
+        link.href = logoUrl + "?v=" + new Date().getTime();
+        document.head.appendChild(link);
+
+        console.log("Xelora Logo Overwritten!");
+      }
+
+      // Isko foran chalao aur phir page load hone ke baad bhi
+      megaForceLogo();
+      window.addEventListener('DOMContentLoaded', megaForceLogo);
+      window.addEventListener('load', megaForceLogo);
+      
+      // Lovable ke background process ko haraane ke liye 2 seconds baad phir chalao
+      setTimeout(megaForceLogo, 2000);
+    </script>
+
+    <meta name="description" content="Xelora Tech - AI-powered automation solutions">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
